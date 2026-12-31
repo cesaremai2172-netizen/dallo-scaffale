@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /archivio/
 Sitemap: https://www.dalloscaffale.it/sitemap.xml
+Sitemap: https://www.dalloscaffale.it/sitemap-servizi.xml
