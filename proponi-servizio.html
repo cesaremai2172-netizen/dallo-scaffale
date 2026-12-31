@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proponi la tua scheda | Servizi per gli autori | Dallo scaffale</title><meta name="description" content="Sei blogger, recensore, editor, traduttore, grafico o casa editrice? Proponi la tua scheda: è gratuita e senza scopo di lucro."><link rel="canonical" href="https://www.dalloscaffale.it/proponi-servizio.html">
+<meta property="og:site_name" content="Dallo scaffale"><meta property="og:locale" content="it_IT"><meta property="og:type" content="website"><meta property="og:title" content="Proponi la tua scheda | Servizi per gli autori | Dallo scaffale"><meta property="og:description" content="Sei blogger, recensore, editor, traduttore, grafico o casa editrice? Proponi la tua scheda: è gratuita e senza scopo di lucro."><meta property="og:url" content="https://www.dalloscaffale.it/proponi-servizio.html"><meta property="og:image" content="https://www.dalloscaffale.it/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dallo scaffale">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Proponi la tua scheda | Servizi per gli autori | Dallo scaffale"><meta name="twitter:description" content="Sei blogger, recensore, editor, traduttore, grafico o casa editrice? Proponi la tua scheda: è gratuita e senza scopo di lucro."><meta name="twitter:image" content="https://www.dalloscaffale.it/img/og/home.jpg">
+<link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap"><link rel="stylesheet" href="css/stile.css"><script>function temaOggi(){var d=new Date(),k=(d.getMonth()+1)*100+d.getDate();
+if(k>=1201||k<=106)return"natale";if(k>=1028&&k<=1102)return"halloween";if(k>=212&&k<=215)return"sanvalentino";
+if(k>=621&&k<=921)return"estate";if(k>=922&&k<=1027)return"autunno";if(k>=321&&k<=620)return"primavera";return""}
+function applicaTema(s){var t=s==="auto"?temaOggi():s==="base"?"":s;if(t)document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema}
+applicaTema("auto")</script>
+
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img class="lg" src="img/icona.jpg" alt="">Dallo scaffale</a><nav aria-label="Principale"><a href="index.html#catalogo">Catalogo</a><a href="index.html#scopo">Lo scopo</a><a href="chi-sono.html">Chi sono</a><a href="servizi.html" aria-current="page">Servizi per gli autori</a><a href="proponi.html">Proponi un libro</a></nav></div></header>
+<main class="wrap page"><h1>Proponi la tua scheda</h1>
+<p class="lead">Offri servizi agli autori? Compila il modulo: la richiesta arriva via email a cesare.mai@outlook.it. La scheda è gratuita e il sito non ha scopo di lucro: non chiede né riceve commissioni.</p>
+<form id="f" class="fm" novalidate>
+<div class="r2"><label>Tipo di servizio *<select name="tipo" required><option value="">Scegli…</option><option>Blogger</option><option>Recensore</option><option>Editor</option><option>Traduttore</option><option>Grafico</option><option>Casa editrice</option></select></label><label>Nominativo (nome, pseudonimo o ragione sociale) *<input name="nome" required></label></div>
+<div class="r2"><label>Email di contatto *<input name="email" type="email" required autocomplete="email"></label><label>Genere o generi di interesse *<input name="generi" list="gl" required placeholder="Es. Romanzo storico, Thriller"></label></div>
+<datalist id="gl"><option>Romanzo storico<option>Mistero<option>Thriller<option>Romance<option>Fantasy<option>Fantascienza<option>Narrativa per ragazzi<option>Saggio<option>Poesia<option>Biografia<option>Tutti i generi</datalist>
+<div class="r2"><label>Logo (facoltativo): scegli il file<input name="logo" type="file" accept="image/*"></label><label>oppure link al logo<input name="logolink" type="url" placeholder="https://"></label></div>
+<label>Riferimenti social e sito (uno per riga) *<textarea name="social" id="soc" required style="min-height:100px" placeholder="https://www.instagram.com/tuoprofilo&#10;https://www.tuosito.it"></textarea></label>
+<label>Descrizione del servizio *<textarea name="descrizione" id="d" required maxlength="1200"></textarea><span id="cnt">0 / 1200</span></label>
+<label>Tariffa (facoltativa, per esempio “da 150 € a pacchetto” o “gratuito”)<input name="tariffa"></label>
+<label class="cb"><input type="checkbox" name="ok" required><span>Autorizzo la pubblicazione sul sito dei dati indicati (nominativo, logo, riferimenti social, email, generi, descrizione e tariffa). So che il sito non ha scopo di lucro, non riceve commissioni e non interviene negli accordi con gli autori.</span></label>
+<div><button class="btn" type="submit">Invia la richiesta</button></div></form>
+<div id="esito" class="fm" hidden aria-live="polite"><p id="msg"></p><textarea id="txt" readonly></textarea><div><button class="btn alt" id="copia" type="button">Copia il testo</button></div></div></main>
+<script>
+var ENDPOINT=""; // facoltativo: indirizzo di un servizio per moduli (es. Formspree). Vuoto = invio tramite email.
+var MAIL="cesare.mai@outlook.it",$=function(i){return document.getElementById(i)},f=$("f");
+$("d").oninput=function(e){$("cnt").textContent=e.target.value.length+" / 1200"};
+f.onsubmit=async function(e){
+  e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+  var d=Object.fromEntries(new FormData(f)),file=f.elements.logo.files[0];
+  var t=["Richiesta di inserimento tra i servizi per gli autori","","Tipo di servizio: "+d.tipo,"Nominativo: "+d.nome,"Email: "+d.email,"Generi di interesse: "+d.generi,"Logo: "+(file?"allegato all’email ("+file.name+")":(d.logolink||"-")),"","Riferimenti social e sito:",d.social,"","Descrizione:",d.descrizione,"","Tariffa: "+(d.tariffa||"-"),"","Autorizzo la pubblicazione dei dati indicati, senza compenso."].join("\n");
+  $("esito").hidden=false;$("txt").value=t;
+  if(ENDPOINT){try{delete d.logo;var r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    if(r.ok){$("msg").textContent="Richiesta inviata, grazie! Ti risponderemo all’indirizzo indicato.";$("esito").scrollIntoView({behavior:"smooth"});return}}catch(x){}}
+  var body=encodeURIComponent(t);
+  if(body.length>1800){body=encodeURIComponent("Incolla qui il testo della richiesta (l’ho copiato negli appunti).");try{await navigator.clipboard.writeText(t)}catch(x){}}
+  $("msg").textContent="Si apre il tuo programma di posta con il messaggio pronto: premi Invia. Se non si apre, copia il testo qui sotto e invialo a "+MAIL+"."+(file?" Non dimenticare di allegare il logo ("+file.name+") all’email.":"");
+  location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Scheda servizi per autori: "+d.nome)+"&body="+body;
+  $("esito").scrollIntoView({behavior:"smooth"});
+};
+$("copia").onclick=async function(){try{await navigator.clipboard.writeText($("txt").value);$("copia").textContent="Copiato ✓"}catch(x){$("txt").select()}};
+</script>
+<footer class="pie"><div class="wrap"><p><strong>Dallo scaffale</strong> è un progetto senza scopo di lucro dedicato alla promozione di libri e autori. Il sito non vende libri e non riceve compensi.</p><p>I link ai negozi online (IBS, Feltrinelli, Mondadori Store, Amazon) servono solo a facilitare la ricerca dei titoli e non generano alcun introito per il sito.</p><p>Contatti e candidature: <a href="mailto:cesare.mai@outlook.it">cesare.mai@outlook.it</a></p></div></footer></body></html>
